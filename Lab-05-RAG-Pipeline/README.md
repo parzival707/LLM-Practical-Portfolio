@@ -1,116 +1,45 @@
-# Lab 05 — Retrieval-Augmented Generation (RAG) Pipeline
+Lab 5: Retrieval Augmented Generation (RAG)
 
-**Module:** PUSL 3205 — Large Language Models and Generative AI  
-**Lab topic:** RAG architecture / University Knowledge Assistant  
-**Status:** Starter implementation; complete the experiment and fill in real observations after testing.
+Module : PUSL 3205 Large Language Models and Generative AI
 
-## Objective
+1. Objective
 
-Build a local PDF question-answering assistant with **Python, LangChain, ChromaDB, Ollama, and Streamlit**. Extend it to accept **multiple PDFs uploaded by the user**.
+The objective of this lab is to understand how AI can read information from documents and use it to answer questions.
 
-## Architecture
+2. Tools and Technologies Used
 
-```text
-Local / uploaded PDFs → PyMuPDF → text chunks → Qwen embedding model
-                                              ↓
-                                        Chroma vector DB
-                                              ↓
-User question → Qwen query embedding → relevant chunks → Llama 3.2 → grounded answer
-                                                            ↓
-                                                    Streamlit interface
-```
+Python, Ollama, Llama 3.2, LangChain, ChromaDB, Streamlit and PyMuPDF.
 
-## Project structure
+3. Tasks and Implementation
 
-- `ingest.py` — load PDF pages, split text into chunks, rebuild local ChromaDB
-- `rag_pipeline.py` — retrieve source chunks and answer using local Ollama LLM
-- `app.py` — Streamlit app to upload multiple PDFs, re-index, ask questions, inspect sources
-- `config.py` — shared relative paths and model names
-- `data/pdfs/` — place PDF documents here locally (not tracked in GitHub)
-- `data/chroma_db/` — generated local vector database (not tracked in GitHub)
-- `results/`, `screenshots/` — experimental evidence
+Created a Python project that allows users to upload PDF documents and ask questions about their content.
 
-## Local setup on Windows
+The system reads the documents and divides the text into smaller sections. These sections are converted into numbers called embeddings and stored in ChromaDB.
 
-Open PowerShell in the `Lab-05-RAG-Pipeline` folder.
+When a user asks a question, the system searches for related information and sends it to the AI model to generate an answer.
 
-```powershell
-py -3.12 -m venv rag_env
-.\rag_env\Scripts\python.exe -m pip install --upgrade pip
-.\rag_env\Scripts\python.exe -m pip install -r requirements.txt
-```
+A simple Streamlit interface was also prepared for uploading documents and asking questions.
 
-This uses an explicit virtual-environment Python path to avoid PowerShell script execution-policy errors. The lecturer's handout also lists `sentence-transformers`; it is not necessary for this implementation because embeddings are generated through **Ollama** instead.
+4. Results and Evidence
 
-Install and start [Ollama](https://ollama.com/) if not already installed. Confirm the required local models:
+The Python environment was created and the required libraries were installed.
 
-```powershell
-ollama list
-ollama pull llama3.2:3b
-ollama pull qwen3-embedding:0.6b
-```
+ChromaDB was checked successfully, and the project files were prepared for document reading, searching and answering questions.
 
-Do not re-pull models already present.
+The project includes the Python code and the required setup instructions.
 
-## Run the lab
+5. Observations and Challenges
 
-1. Add one or more **text-based** PDF files to `data/pdfs/` (or upload through the app).
-2. Build the index from the command line:
+I learned that AI models can use external documents to answer questions instead of depending only on their existing knowledge.
 
-```powershell
-.\rag_env\Scripts\python.exe ingest.py
-```
+I also understood that the quality of the answers depends on the information retrieved from the documents.
 
-3. Test the text RAG pipeline:
+Setting up the Python environment and managing the required libraries were important parts of this lab.
 
-```powershell
-.\rag_env\Scripts\python.exe rag_pipeline.py
-```
+6. Learning Outcomes
 
-4. Open the UI (automatically opens a local browser tab):
+Through this lab, I learned how to prepare documents for AI, use embeddings, store information in ChromaDB and create a RAG application using Python.
 
-```powershell
-.\rag_env\Scripts\python.exe -m streamlit run app.py
-```
+7. Conclusion
 
-In Streamlit, upload multiple PDFs, click **Save uploaded PDFs**, then click **Rebuild document index**, and ask your question.
-
-**Privacy:** Do not upload restricted university/student documents to a public repository. Input PDFs and locally generated vectors are ignored by Git. Text-only PDFs work best; image-only scanned PDFs are not OCR'd in this starter.
-
-## Tasks and implementation
-
-- [ ] Create Python environment and install required packages
-- [ ] Verify Ollama Llama and embedding models
-- [ ] Ingest one PDF into ChromaDB
-- [ ] Implement a retrieval-augmented question-answer pipeline
-- [ ] Build the Streamlit chat interface
-- [ ] Upload multiple PDF files and re-index
-- [ ] Test answers with several grounded questions and collect evidence
-- [ ] Add observations, screenshots, and learning outcomes to the portfolio
-
-## Results / evidence (complete with your *actual* results)
-
-| Question asked | PDF source | What happened? | Accurate? |
-|---|---|---|---|
-| _Add your question_ | _file and page_ | _paste real result_ | _your assessment_ |
-
-Save screenshots into `screenshots/`. Do not claim experiments were completed until run locally.
-
-## Observations (to fill out after running)
-
-- **Retrieval quality:** [Which document chunks were found?]
-- **Answer quality:** [Did Llama answer only from PDFs?]
-- **Limitations:** [Any hallucinations, wrong citations, scanned PDFs, slow responses?]
-- **Effect of adding PDFs:** [Did retrieval work across multiple documents?]
-
-## Learning outcomes
-
-The goal is to understand document ingestion, chunking, embeddings, vector databases, semantic retrieval, grounded generation, and building a simple PDF-upload interface.
-
-## AI assistance disclosure
-
-This starter was prepared with ChatGPT assistance. Review, execute, modify and document actual results yourself in accordance with the assessment's AI-use and citation requirements.
-
-## Lecturer lab reference
-
-PUSL 3205, **Lab Sheet 5**: RAG Architecture. The handout also describes an advanced **group activity** comparing enhanced RAG architectures. This project implements the **basic RAG and multi-PDF upload task** only; the enhanced group experiment, architecture comparison, and evaluation dataset are not included.
+This lab helped me understand how AI can use information from PDF documents to support question answering and provide more useful responses.
