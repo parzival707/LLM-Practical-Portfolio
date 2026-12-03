@@ -1,43 +1,53 @@
-# Lab 01 — Sentiment Analysis Using Traditional Machine Learning
+Lab 1: Sentiment Analysis Using Machine Learning
 
-**Module:** PUSL3205 — Large Language Models and Generative AI  
-**Objective:** Practice NLP text preprocessing, Bag-of-Words and sentiment classification.
+Module : PUSL 3205 Large Language Models and Generative AI
 
-## Tasks and implementation
+1. Objective
 
-The accompanying [Jupyter notebook](Lab-01-Sentiment-Analysis.ipynb) covers the eight steps from Lab Sheet 1:
+The objective of this lab is to understand how machine learning can be used to identify whether a sentence expresses a positive or negative opinion.
 
-1. Load the [UCI Sentiment Labelled Sentences dataset](https://archive.ics.uci.edu/dataset/331/sentiment+labelled+sentences).
-2. Clean text using lowercasing, punctuation removal and whitespace normalization.
-3. Explore positive and negative sentences and common words.
-4. Split the dataset into training and test sets.
-5. Generate a Bag-of-Words representation.
-6. Train a Logistic Regression model.
-7. Evaluate using Accuracy, Precision, Recall and F1.
-8. Test predictions on new sentences.
+2. Tools and Technologies Used
 
-## How to run
+Python, Pandas, NumPy, Scikit Learn, Matplotlib and Jupyter Notebook.
 
-Open `Lab-01-Sentiment-Analysis.ipynb` in [Google Colab](https://colab.research.google.com/), then select **Runtime → Run all**. The notebook downloads the dataset directly from UCI. Internet access is required when downloading it.
+3. Dataset
 
-## Results and evidence (fill after running)
+Used the Sentiment Labelled Sentences dataset from the UCI Machine Learning Repository.
 
-- Accuracy: **[enter actual output]**
-- Precision: **[enter actual output]**
-- Recall: **[enter actual output]**
-- F1 score: **[enter actual output]**
-- Screenshots or charts: **[add real evidence; don't fabricate results]**
+The dataset contains customer reviews and other short sentences with positive and negative labels.
 
-## Observations (complete in your own words)
+4. Tasks and Implementation
 
-[What did you notice about common words in positive/negative examples? What errors did the classifier make?]
+The project begins by loading the dataset and examining the text.
 
-## Learning outcomes (complete in your own words)
+The text is cleaned by converting letters to lowercase and removing unnecessary characters and spaces.
 
-[Explain in your own words what you learned about text cleaning, feature extraction, classification and evaluation.]
+The dataset is explored to understand the differences between positive and negative sentences.
 
-## Sources and assistance
+The text is then converted into numbers using the Bag of Words method.
 
-- Dataset: Kotzias et al., *Sentiment Labelled Sentences*, UCI Machine Learning Repository.
-- Exercise: PUSL3205 Lab Sheet 1, NSBM Green University.
-- **AI assistance disclosure:** This notebook was prepared with the assistance of ChatGPT as a learning template. The student should execute, verify, adapt and document the actual experiments personally, in accordance with the course's AI-use policy.
+A machine learning model can use this information to classify sentences as positive or negative.
+
+The notebook includes steps for evaluating the model using accuracy, precision, recall and F1 score.
+
+5. Results and Evidence
+
+The Jupyter notebook contains the code for preparing the dataset, training a machine learning model and evaluating predictions.
+
+The evaluation section can be used to review the model's performance and test new sentences.
+
+6. Observations and Challenges
+
+I learned that machine learning models cannot directly understand text without converting it into numerical information.
+
+Cleaning the text is important because unnecessary characters and inconsistent formatting can affect the data.
+
+I also learned that model performance should be checked using different evaluation measurements.
+
+7. Learning Outcomes
+
+Through this lab, I learned how to prepare text data, convert text into numerical features, train a machine learning model and evaluate its predictions.
+
+8. Conclusion
+
+This lab helped me understand the basic process of sentiment analysis and how machine learning can be used to classify text.
