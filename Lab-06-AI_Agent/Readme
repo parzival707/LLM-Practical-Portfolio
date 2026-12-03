@@ -1,0 +1,85 @@
+Lab 6: Building an AI Agent
+Module: PUSL 3205 Large Language Models and Generative AI
+
+1. Objective
+
+The main objective of this lab is to build an AI agent that can understand user requests and perform different tasks using Python and AI tools.
+
+2. Tools and Technologies Used
+
+Python
+Ollama and Llama 3.2
+LangChain
+SQLite
+ChromaDB
+Google Calendar API
+PyAutoGUI
+
+3. Tasks and Implementation
+
+Calculator Agent
+
+Created an AI agent that can perform mathematical calculations. The agent can also open Windows Calculator and enter calculations automatically.
+
+Multiple Tools
+
+Added several tools to the AI agent, including checking the date and time, opening Notepad, searching for files, creating text files and displaying computer information.
+
+AI Agent Memory
+
+Used SQLite to give the AI agent memory. The agent can save information provided by the user and remember it even after restarting the program.
+
+RAG Integration
+
+Created a simple university knowledge base using ChromaDB. The AI agent can search the stored information and answer questions about university services.
+
+Google Calendar Integration
+
+Connected the AI agent to Google Calendar. The agent can check scheduled events and create new events after receiving user approval.
+
+4. Results and Evidence
+
+The AI agent was tested using different questions and commands.
+
+The calculator successfully calculated 25 multiplied by 4 and returned 100.
+The agent opened Notepad and wrote the requested text.
+The agent successfully created and searched for files.
+The memory system remembered a saved name after restarting the program.
+The RAG system answered questions using information from the sample university document.
+The Google Calendar integration retrieved scheduled events and created an event after approval.
+
+5. Observations and Challenges
+
+During the lab, I faced some difficulties when connecting the AI model with Python tools.
+
+Sometimes the AI model provided different inputs than the Python functions expected. I corrected the code to handle these inputs.
+
+I also faced permission issues when connecting Google Calendar. After updating the Google account permissions, the connection worked.
+
+The lab helped me understand how AI agents communicate with external tools and use stored information to answer questions.
+
+6. Learning Outcomes
+
+Through this lab, I learned how to:
+
+Create an AI agent using Python and Ollama.
+
+Connect different tools to an AI model.
+
+Automate simple tasks on Windows.
+
+Store and retrieve information using SQLite.
+
+Use RAG to answer questions from documents.
+
+Connect an AI agent with Google Calendar.
+
+Test and improve an AI application.
+
+7. Conclusion
+
+This lab helped me gain practical experience in building an AI agent using Python and Llama 3.2.
+
+I learned how an AI agent can perform calculations, use different tools, remember information, search documents and work with Google Calendar.
+
+It also helped me understand how AI can be used to make everyday tasks easier.
