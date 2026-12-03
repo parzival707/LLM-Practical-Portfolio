@@ -1,59 +1,49 @@
-# Lab 03 — Developing a Tiny Transformer Language Model
+Lab 3 : Developing a Tiny Transformer Language Model
 
-**Module:** PUSL3205 — Large Language Models and Generative AI  
-**Source:** Lecturer's Lab Sheet 3; [`roneneldan/TinyStories`](https://huggingface.co/datasets/roneneldan/TinyStories)
+Module : PUSL 3205 Large Language Models and Generative AI
 
-## Objective
-Explore story samples, build and train a small character-level Transformer for next-token prediction, evaluate validation loss and perplexity, generate stories, experiment with an architectural setting, and save trained model parameters.
+1. Objective
 
-## Local Windows folder
-`C:\Users\rocke\OneDrive\Documents\LLM Module\Lab-03-Tiny-Transformer`
+The objective of this lab is to understand how a Transformer language model works and how it can learn to generate text.
 
-## How to run in Antigravity
-1. Extract this folder in `C:\Users\rocke\OneDrive\Documents\LLM Module\`.
-2. Open the notebook at `notebooks/Lab-03-Tiny-Transformer.ipynb`.
-3. Select a working Python kernel in Antigravity.
-4. Install the libraries in the selected Python environment:
-   ```python
-   %pip install torch datasets matplotlib ipykernel
-   ```
-5. Run the notebook cells **from the top in order**. Internet is needed for the first sample download.
-6. The notebook creates local `data/`, `results/`, and `models/` directories.
-7. Add screenshots or an exported result screenshot to `screenshots/` after you run the cells.
+2. Tools and Technologies Used
 
-## Lab tasks covered in the notebook
-1. TinyStories dataset loading and exploration.
-2. Character-level preprocessing and tokenization.
-3. Next-token input/target sequences.
-4. Transformer with token/position embeddings, causal multi-head attention, FFN, residuals, LayerNorm.
-5. Cross-entropy loss and AdamW optimizer.
-6. Training loop and weight updates.
-7. Training vs validation loss plot.
-8. Validation loss and perplexity.
-9. Autoregressive story generation.
-10. Comparison: two vs four attention heads.
-11. Model checkpoint saving.
+Python, PyTorch, Hugging Face Datasets, NumPy and Matplotlib.
 
-## Results and evidence — fill in after running
-- Training loss: _Not run yet_
-- Validation loss: _Not run yet_
-- Perplexity: _Not run yet_
-- Generated text: _Not run yet_
-- 2-head vs 4-head experiment: _Not run yet_
-- Screenshots: _Not added yet_
+3. Tasks and Implementation
 
-The notebook saves real outputs in `results/` (e.g., `loss_curve.png`, `evaluation.json`, `generated_story.txt`, and `experiment_comparison.json`). **Do not present the template as completed experimentation without running it.**
+Used the TinyStories dataset from Hugging Face to prepare a small language model experiment.
 
-## Observations and challenges — student to complete
-Record actual observations, errors encountered, whether the loss decreased, and what changed when using four attention heads.
+The text data was prepared and converted into tokens that a model can understand.
 
-## Learning outcomes
-Explain character-level tokenization, causal self-attention, next-token cross-entropy training, backpropagation, residuals and layer normalization, validation perplexity and text generation.
+The project includes the main parts of a Transformer, such as embeddings, attention layers and other layers used to process information.
 
-## Tools and sources
-- Python; PyTorch; Hugging Face Datasets; Matplotlib
-- TinyStories dataset: https://huggingface.co/datasets/roneneldan/TinyStories
-- PyTorch MultiheadAttention: https://docs.pytorch.org/docs/stable/generated/torch.nn.MultiheadAttention.html
+The model is designed to learn by predicting the next token in a sequence.
 
-## Academic integrity
-This starter implementation and documentation were prepared with AI assistance. Review and acknowledge assistance as required by the assessment rules. Do not claim unperformed experiments or invented results.
+The training process uses a loss value to measure prediction errors and update the model.
+
+The project also includes steps for generating text from a starting sentence.
+
+4. Results and Evidence
+
+The project contains a Jupyter notebook with the code for preparing data, building the Transformer and running the training experiment.
+
+The notebook can be used to view training results and generate sample text after training.
+
+5. Observations and Challenges
+
+I learned that building a language model involves several important steps, including preparing data, creating the model and training it.
+
+Transformer models use attention to understand relationships between different parts of the input text.
+
+Training can also require considerable computing resources, even when using a smaller model.
+
+6. Learning Outcomes
+
+Through this lab, I learned about tokenization, embeddings, attention, training loss and text generation.
+
+I also gained a better understanding of how language models predict text.
+
+7. Conclusion
+
+This lab helped me understand the basic structure of Transformer language models and the process of training a model to generate text.
