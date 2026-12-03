@@ -1,0 +1,16 @@
+
+DEMO UNIVERSITY KNOWLEDGE BASE
+
+This information is fictional and is only for testing the AI assistant.
+
+The Demo University library is open Monday to Friday, from 8:00 AM to 6:00 PM.
+
+Students can borrow up to 3 library books for 14 days.
+
+The student support office is located in Building B, Room 12.
+
+The IT help desk operates Monday to Friday, from 9:00 AM to 4:00 PM.
+
+Students who forget their university passwords should contact the IT help desk.
+
+The examination office handles examination schedules, results, and academic transcripts.
