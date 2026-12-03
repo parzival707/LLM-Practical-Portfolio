@@ -1,45 +1,53 @@
-## Results and Observations
+Lab 4: Fine Tuning a Language Model
 
-### Model Configuration
+Module:  PUSL 3205 Large Language Models and Generative AI
 
-- **Base Model:** HuggingFaceTB/SmolLM2-360M-Instruct
-- **Fine-Tuning Method:** LoRA (Low-Rank Adaptation)
-- **Hardware:** Intel integrated graphics, CPU-only PyTorch
-- **Training Domain:** Computer shop customer support
-- **Dataset:** 43 example question-and-answer pairs, subject to the final validated count
-- **LoRA Configuration:** Rank 4, Alpha 8, Dropout 0.05
-- **Training:** One initial test step followed by a 10-step experiment
+1. Objective
 
+The objective of this lab is to understand how a language model can be trained using a small dataset to improve its responses for a specific topic.
 
-### Observations
+2. Tools and Technologies Used
 
-The original model was able to generate general laptop troubleshooting advice before fine-tuning. However, its responses were not always specifically tailored to the computer-shop support scenario.
+Python, PyTorch, Hugging Face, Transformers, PEFT, LoRA and TRL.
 
-LoRA was used to train a small number of additional parameters without updating the entire language model.
+3. Tasks and Implementation
 
-After fine-tuning, the model was evaluated against its original version. The comparison results are available in `results/model_comparison.csv`.
+Selected the SmolLM2 360M instruction model for the experiment.
 
-**Observed difference:** 
+Created a dataset containing questions and answers about computer shop services and technical support.
 
-The small training dataset and limited number of training steps mean that the experiment cannot establish a significant improvement in overall model performance.
+The dataset was prepared and divided into training and validation data.
 
-Challenges
+Used LoRA to train a small number of model parameters instead of training the entire model.
 
-- Fine-tuning was performed on a CPU because a CUDA-compatible GPU was not available to the installed PyTorch environment.
-- Model training and inference were relatively resource-intensive.
-- The small dataset limited the amount of domain-specific information available for training.
+Used SFTTrainer to perform the training on the CPU.
 
-Learning Outcomes
+After training, the original model and the trained model were tested using the same questions.
 
-Through this practical, I learned how to:
+4. Results and Evidence
 
-1. Load and test an instruction-tuned language model.
-2. Prepare a domain-specific question-and-answer dataset.
-3. Configure LoRA adapters using the PEFT library.
-4. Fine-tune a language model using SFTTrainer.
-5. Compare original and fine-tuned responses.
-6. Record training measurements and save model adapters.
+The model was loaded successfully, and the LoRA adapter was configured.
 
-AI Assistance Disclosure
+The training experiment was completed, and the trained adapter was saved.
 
-AI assistance was used for code guidance, troubleshooting, and documentation support. Model execution, experimental outputs, and observations should reflect the work actually completed.
+The responses from both models were compared and saved in the results folder.
+
+Training information was also saved for reviewing the experiment.
+
+5. Observations and Challenges
+
+Training a language model requires computing resources.
+
+Since a suitable GPU was not available, the experiment was performed using the CPU.
+
+I learned that LoRA reduces the number of parameters that need to be trained.
+
+I also understood that a small dataset and a limited number of training steps may not produce a major improvement in the model's answers.
+
+6. Learning Outcomes
+
+Through this lab, I learned how to load a language model, prepare training data, configure LoRA, train a model and compare its responses.
+
+7. Conclusion
+
+This lab helped me understand how language models can be adapted to a specific topic using fine tuning without training the entire model from the beginning.
