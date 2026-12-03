@@ -1,0 +1,1 @@
+The trained LoRA adapter and tokenizer will be saved here after the experiment. The adapter weights are ignored by Git to avoid uploading large binary files by accident. Record whether the model saved successfully in the main README.

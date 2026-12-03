@@ -1,0 +1,11 @@
+# For CUDA / CPU-specific PyTorch installs, see https://pytorch.org/get-started/locally/
+torch
+transformers
+datasets
+peft
+trl
+accelerate
+pandas
+matplotlib
+# Optional for a supported 4-bit QLoRA backend:
+# bitsandbytes
